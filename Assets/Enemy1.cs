@@ -6,6 +6,12 @@ public class Enemy1 : Enemy
     public float minHorizontalSpeed = 0.5f;
     public float maxHorizontalSpeed = 3.0f;
 
+    // 총알 발사 관련 변수
+    public GameObject EnemyBulletPrefab;
+    public Transform FirePoint;
+    public float BulletSpeed = 5.0f;
+    public float FireInterval = 2.0f;
+
     private float horizontalSpeed;
     private float direction;
     private float minX;
@@ -34,11 +40,17 @@ public class Enemy1 : Enemy
         maxX = cam.transform.position.x
             + cam.orthographicSize * cam.aspect;
 
-        // 카메라 아래쪽 경계 계산
         minY = cam.transform.position.y
             - cam.orthographicSize;
 
         halfWidth = sr.bounds.extents.x;
+
+        // 2초마다 총알 발사
+        InvokeRepeating(
+            nameof(Fire),
+            FireInterval,
+            FireInterval
+        );
     }
 
     public override void Move()
@@ -69,7 +81,7 @@ public class Enemy1 : Enemy
             SetRandomSpeed();
         }
 
-        // 카메라 아래쪽으로 완전히 벗어나면 제거
+        // 카메라 아래쪽으로 벗어나면 제거
         if (sr.bounds.max.y < minY)
         {
             Destroy(gameObject);
@@ -85,5 +97,23 @@ public class Enemy1 : Enemy
             minHorizontalSpeed,
             maxHorizontalSpeed
         );
+    }
+
+    // 총알 발사
+    void Fire()
+    {
+        if (EnemyBulletPrefab == null || FirePoint == null)
+        {
+            return;
+        }
+
+        GameObject bullet = Instantiate(
+            EnemyBulletPrefab,
+            FirePoint.position,
+            Quaternion.identity
+        );
+
+        bullet.GetComponent<Rigidbody2D>().linearVelocity
+            = Vector2.down * BulletSpeed;
     }
 }

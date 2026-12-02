@@ -32,7 +32,8 @@ Transform:
   m_LocalPosition: {x: 0.01, y: 4.62, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8188266385224209807}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8139205513094587027
@@ -173,3 +174,38 @@ MonoBehaviour:
   speed: 1.5
   minHorizontalSpeed: 3
   maxHorizontalSpeed: 5
+  EnemyBulletPrefab: {fileID: 2479654217186144442, guid: 0fa5c59e180b4c94b87d22815cde3ce9, type: 3}
+  FirePoint: {fileID: 8188266385224209807}
+  BulletSpeed: 5
+  FireInterval: 2
+--- !u!1 &9123278402293306048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8188266385224209807}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8188266385224209807
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9123278402293306048}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.002, y: -0.233, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4998239372358330023}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

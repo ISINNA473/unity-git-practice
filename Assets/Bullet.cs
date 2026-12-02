@@ -1,14 +1,15 @@
+
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float lifeTime = 2.0f;
+
     void Start()
     {
-        Invoke("DestroySelf", 2.0f);
+        Invoke(nameof(DestroySelf), lifeTime);
     }
 
-    // Update is called once per frame
     void DestroySelf()
     {
         Destroy(gameObject);
