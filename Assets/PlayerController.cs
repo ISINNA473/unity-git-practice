@@ -7,15 +7,6 @@ public class PlayerController : MonoBehaviour
     public GameObject BulletPrefab;
     public float BulletSpeed = 100f;
 
-    // 플레이어 체력
-    public float maxHealth = 100.0f;
-    private float health;
-
-    void Start()
-    {
-        health = maxHealth;
-    }
-
     void Update()
     {
         // 플레이어 이동
@@ -42,49 +33,6 @@ public class PlayerController : MonoBehaviour
                 Bullet.GetComponent<Rigidbody2D>()
                     .AddForce(Vector2.up * BulletSpeed);
             }
-        }
-    }
-
-    // 플레이어 피해 처리
-    private void TakeDamage(int value)
-    {
-        if (health <= 0)
-        {
-            return;
-        }
-
-        health = Mathf.Max(health - value, 0);
-
-        Debug.Log("Player Health : " + health);
-
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
-
-    // 현재 체력 반환
-    public float GetHealth()
-    {
-        return health;
-    }
-
-    // 플레이어 사망
-    void Die()
-    {
-        Debug.Log("Player Die");
-        Destroy(gameObject);
-    }
-
-    // 플레이어 피격 판정
-    private void OnTriggerEnter2D(Collider2D coll)
-    {
-        if (coll.gameObject.CompareTag("EnemyBullet"))
-        {
-            TakeDamage(10);
-
-            coll.gameObject.SetActive(false);
-            Destroy(coll.gameObject);
         }
     }
 }

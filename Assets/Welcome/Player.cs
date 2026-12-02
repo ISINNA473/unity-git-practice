@@ -1,41 +1,72 @@
+
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    float health = 100.0f;
+    public float maxHealth = 100.0f;
+    public int collisionDamage = 20;
+    public int bulletDamage = 10;
 
-    private void TakeDamege(int value)
+    private float health;
+
+    void Start()
     {
-        health -= value;
+        health = maxHealth;
+    }
+
+    // 피해 처리
+    private void TakeDamage(int value)
+    {
+        if (health <= 0)
+        {
+            return;
+        }
+
+        health = Mathf.Max(health - value, 0);
+
+        Debug.Log("Player Health : " + health);
+
         if (health <= 0)
         {
             Die();
         }
-
-        Debug.Log("Player Health : " + health);
     }
 
+    // 현재 체력 반환
+    public float GetHealth()
+    {
+        return health;
+    }
+
+    // 사망 처리
     void Die()
     {
-        //EventManager.RunEnemydieEvent();
-        Destroy(this.gameObject);
+        Debug.Log("Player Die");
+        Destroy(gameObject);
     }
 
+    // 적기 직접 충돌 판정
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        TakeDamege(20);
-        Destroy(collision.gameObject);
+        if (collision.gameObject.layer ==
+            LayerMask.NameToLayer("Enemy"))
+        {
+            TakeDamage(collisionDamage);
+
+            collision.gameObject.SetActive(false);
+            Destroy(collision.gameObject);
+        }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    // 적기 총알 피격 판정
+    public void OnTriggerEnter2D(Collider2D collision)
     {
-        
-    }
+        if (collision.gameObject.CompareTag("EnemyBullet"))
+        {
+            TakeDamage(bulletDamage);
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+            collision.gameObject.SetActive(false);
+            Destroy(collision.gameObject);
+        }
     }
 }
