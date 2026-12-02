@@ -172,6 +172,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
   speed: 1.5
+  hitSprite: {fileID: 4326287474489854147, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
+  hitDuration: 0.1
+  ExplosionPrefab: {fileID: 4004254788256190086, guid: a834993605c2558448f63b4ef61d1ef2, type: 3}
+  explosionScale: 1
   minHorizontalSpeed: 3
   maxHorizontalSpeed: 5
   EnemyBulletPrefab: {fileID: 2479654217186144442, guid: 0fa5c59e180b4c94b87d22815cde3ce9, type: 3}

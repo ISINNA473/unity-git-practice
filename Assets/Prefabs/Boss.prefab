@@ -171,5 +171,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
   speed: 0.1
+  hitSprite: {fileID: -7945901444079236628, guid: 138040323294fd440a3a823e5d70ad01, type: 3}
+  hitDuration: 0.1
+  ExplosionPrefab: {fileID: 4004254788256190086, guid: a834993605c2558448f63b4ef61d1ef2, type: 3}
+  explosionScale: 2.5
   minHorizontalSpeed: 0.5
   maxHorizontalSpeed: 0.5
