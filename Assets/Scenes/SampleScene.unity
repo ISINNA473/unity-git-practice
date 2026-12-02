@@ -953,6 +953,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1962856618}
   - component: {fileID: 1962856619}
+  - component: {fileID: 1962856620}
   m_Layer: 0
   m_Name: SpawnManager
   m_TagString: Untagged
@@ -1000,6 +1001,30 @@ MonoBehaviour:
   - {fileID: 569305612}
   spawnInterval: 2
   startDelay: 1
+--- !u!114 &1962856620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962856617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c9939a651f2deb4aa1cfd9ce7b53ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSpawnManager
+  PowerPrefab: {fileID: 5584019088925410631, guid: c0955c90d327fa54ab57ab50a7c75e18, type: 3}
+  BoomPrefab: {fileID: 405532539167301469, guid: aef7106ec67704c4184ff49777794391, type: 3}
+  CoinPrefab: {fileID: 110860055267494668, guid: 89977f8cd1a65674caab52d352011b3c, type: 3}
+  FollowerPrefab: {fileID: 2120540589611229671, guid: 60cf3a6c31d52b442953781ac5b37da8, type: 3}
+  PowerChance: 25
+  BoomChance: 15
+  CoinChance: 45
+  FollowerChance: 5
+  spawnInterval: 5
+  startDelay: 3
+  horizontalMargin: 0.5
+  verticalMargin: 1
 --- !u!1 &2125048154
 GameObject:
   m_ObjectHideFlags: 0
