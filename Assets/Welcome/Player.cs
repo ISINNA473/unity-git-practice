@@ -45,25 +45,23 @@ public class Player : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // 적기 직접 충돌 판정
-    public void OnCollisionEnter2D(Collision2D collision)
+    // 플레이어 피격 판정
+    public void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.layer ==
-            LayerMask.NameToLayer("Enemy"))
+        // 적기 총알 피격
+        if (collision.gameObject.CompareTag("EnemyBullet"))
         {
-            TakeDamage(collisionDamage);
+            TakeDamage(bulletDamage);
 
             collision.gameObject.SetActive(false);
             Destroy(collision.gameObject);
         }
-    }
 
-    // 적기 총알 피격 판정
-    public void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("EnemyBullet"))
+        // 적기 직접 충돌
+        else if (collision.gameObject.layer ==
+                 LayerMask.NameToLayer("Enemy"))
         {
-            TakeDamage(bulletDamage);
+            TakeDamage(collisionDamage);
 
             collision.gameObject.SetActive(false);
             Destroy(collision.gameObject);
