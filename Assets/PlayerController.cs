@@ -7,6 +7,14 @@ public class PlayerController : MonoBehaviour
     public GameObject BulletPrefab;
     public float BulletSpeed = 100f;
 
+    // 플레이어 애니메이션
+    private Animator animator;
+
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+    }
+
     void Update()
     {
         // 플레이어 이동
@@ -17,6 +25,9 @@ public class PlayerController : MonoBehaviour
 
         transform.position +=
             direction.normalized * speed * Time.deltaTime;
+
+        // 플레이어 애니메이션
+        animator.SetInteger("Horizontal", (int)x);
 
         // 플레이어 총알 발사
         if (Input.GetKeyDown(KeyCode.Space))
