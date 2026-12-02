@@ -76,7 +76,8 @@ public class Enemy : MonoBehaviour
     }
 
     // 적기 사망 처리
-    void Die()
+    // 적기 사망 처리
+    public void Die()
     {
         if (isDead)
         {
@@ -84,6 +85,7 @@ public class Enemy : MonoBehaviour
         }
 
         isDead = true;
+        health = 0;
 
         // 총알 발사 등 예약된 함수 실행 중단
         CancelInvoke();

@@ -38,7 +38,7 @@ public class Player : MonoBehaviour
         return health;
     }
 
-    // 사망 처리
+    // 플레이어 사망 처리
     void Die()
     {
         Debug.Log("Player Die");
@@ -61,10 +61,16 @@ public class Player : MonoBehaviour
         else if (collision.gameObject.layer ==
                  LayerMask.NameToLayer("Enemy"))
         {
-            TakeDamage(collisionDamage);
+            Enemy enemy = collision.GetComponentInParent<Enemy>();
 
-            collision.gameObject.SetActive(false);
-            Destroy(collision.gameObject);
+            if (enemy != null && enemy.gameObject.activeInHierarchy)
+            {
+                // 플레이어에게 피해 적용
+                TakeDamage(collisionDamage);
+
+                // 적기 폭발 및 제거
+                enemy.Die();
+            }
         }
     }
 }
